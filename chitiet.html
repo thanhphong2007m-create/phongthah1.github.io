@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Dự Án | Nguyen Thanh Phong</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Tái sử dụng CSS */
+        :root {
+            --bg-color: #0f172a;        
+            --bg-secondary: #1e293b;    
+            --primary-color: #3b82f6;   
+            --text-main: #f8fafc;       
+            --text-muted: #94a3b8;      
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        header { padding: 30px 0; border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .back-btn { display: inline-flex; align-items: center; gap: 10px; color: var(--text-muted); font-weight: 600; transition: var(--transition); }
+        .back-btn:hover { color: var(--primary-color); transform: translateX(-5px); }
+
+        .project-detail { padding: 60px 0; min-height: 80vh; }
+        .project-title { font-size: 2.5rem; margin-bottom: 30px; color: var(--primary-color); }
+        
+        .content-section { background-color: var(--bg-secondary); padding: 30px; border-radius: 12px; margin-bottom: 30px; }
+        .content-section h3 { font-size: 1.3rem; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;}
+        .content-section p { color: var(--text-muted); font-size: 1.05rem; }
+        .content-section ul { color: var(--text-muted); margin-left: 20px; line-height: 1.8; list-style-type: disc;}
+
+        .pdf-container { width: 100%; height: 80vh; border-radius: 12px; overflow: hidden; border: 2px solid var(--bg-secondary); }
+        .pdf-container iframe { width: 100%; height: 100%; border: none; background-color: #fff;}
+
+        footer { text-align: center; padding: 40px 0; background-color: var(--bg-color); border-top: 1px solid rgba(255,255,255,0.05); }
+        .footer-social { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; }
+        .footer-social a { width: 40px; height: 40px; background-color: var(--bg-secondary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--text-muted); transition: var(--transition); }
+        .footer-social a:hover { background-color: var(--primary-color); color: #fff; transform: translateY(-3px);}
+        .footer-text { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 10px; }
+
+        /* Màn hình loading nhẹ */
+        #error-msg { display: none; color: #ef4444; text-align: center; font-size: 1.2rem; padding: 50px 0;}
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> Quay lại trang chủ</a>
+        </div>
+    </header>
+
+    <section class="project-detail">
+        <div class="container" id="project-container">
+            
+            <h1 class="project-title" id="title">Đang tải dữ liệu...</h1>
+
+            <div class="content-section" id="objective-section">
+                <h3><i class="fas fa-bullseye" style="color: #f59e0b;"></i> Mục tiêu dự án</h3>
+                <p id="objective"></p>
+            </div>
+
+            <div class="content-section" id="process-section">
+                <h3><i class="fas fa-tasks" style="color: #10b981;"></i> Tóm tắt quá trình thực hiện</h3>
+                <ul id="process"></ul>
+            </div>
+
+            <div class="content-section" style="padding: 0; background: transparent;" id="pdf-section">
+                <h3 style="background-color: var(--bg-secondary); padding: 20px; border-radius: 12px 12px 0 0; margin: 0;"><i class="fas fa-file-pdf" style="color: #ef4444;"></i> Tài liệu chi tiết</h3>
+                <div class="pdf-container">
+                    <iframe id="pdf-frame" src="" title="Nội dung PDF"></iframe>
+                </div>
+            </div>
+
+            <div id="error-msg">Dự án không tồn tại! Vui lòng quay lại trang chủ.</div>
+            
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fas fa-envelope"></i></a>
+                <a href="#"><i class="fas fa-globe"></i></a>
+            </div>
+            <p class="footer-text">© 2026 - Portfolio Dự án cá nhân. Phát triển bởi Nguyen Thanh Phong.</p>
+            <p class="footer-text">Môn học: Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo - Trường Đại học Công nghệ (UET-VNU)</p>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Kho dữ liệu của 7 dự án
+        const projectsData = {
+            "1": {
+                title: "Máy tính và các thiết bị ngoại vi",
+                objective: "Nghiên cứu và tổng hợp các kiến thức cơ bản về cấu trúc phần cứng máy tính, cách các thiết bị ngoại vi tương tác với hệ thống cốt lõi.",
+                process: "<li><strong>Bước 1:</strong> Khởi động và chọn vị trí lưu trữ.</li><li><strong>Bước 2:</strong> Tạo và đặt tên thư mục gốc.</li><li><strong>Bước 3:</strong> Khởi tạo tệp văn bản sơ khai.</li><li><strong>Bước 4:</strong> Chuẩn hóa tên tệp tin.</li><li><strong>Bước 5:</strong> Tổ chức dữ liệu và quản lý tệp.</li>",
+                pdf: "./pdfs/bai1.pdf"
+            },
+            "2": {
+                title: "Khai thác dữ liệu và thông tin",
+                objective: "Tìm hiểu các phương pháp thu thập, làm sạch và xử lý dữ liệu thô thành thông tin có giá trị.",
+                process: "<li><strong>Bước 1:</strong> Xác định bối cảnh và mục tiêu.</li><li><strong>Bước 2:</strong> Lựa chọn từ khóa tìm kiếm.</li><li><strong>Bước 3:</strong> Thu thập tài liệu từ các nguồn uy tín.</li><li><strong>Bước 4:</strong> Sàng lọc và phân loại theo tiêu chí.</li><li><strong>Bước 5:</strong> Tổng hợp và rút ra kết luận.</li>",
+                pdf: "./pdfs/bai2.pdf"
+            },
+            "3": {
+                title: "Tổng quan về trí tuệ nhân tạo",
+                objective: "Mang đến cái nhìn tổng quát về lịch sử hình thành, khái niệm và các nhánh chính của AI (Machine Learning, Deep Learning...).",
+                process: "<li><strong>Bước 1:</strong> Xác định tác vụ học tập cần tối ưu.</li><li><strong>Bước 2:</strong> Thiết kế các phiên bản prompt cấu trúc.</li><li><strong>Bước 3:</strong> Thử nghiệm và lập bảng đối sánh.</li><li><strong>Bước 4:</strong> Đúc kết nguyên tắc viết prompt hiệu quả</li><li><strong>Bước 5:</strong> Đánh giá tư duy và hoàn thiện báo cáo.</li>",
+                pdf: "./pdfs/bai3.pdf"
+            },
+            "4": {
+                title: "Giao tiếp và hợp tác trong môi trường số",
+                objective: "Phân tích tầm quan trọng của các công cụ giao tiếp trực tuyến và kỹ năng làm việc nhóm từ xa.",
+                process: "<li><strong>Bước 1:</strong> Lên ý tưởng đề tài và thiết lập công cụ (Trello, Figma, Google Docs, GitHub, Google Drive và Discord).</li><li><strong>Bước 2:</strong> Tự động hóa và đồng bộ không gian làm việc (Thiết lập Webhook để kết nối tự động dữ liệu từ GitHub và Trello về Discord).</li><li><strong>Bước 3:</strong> Triển khai tác vụ cá nhân và tương tác nhóm.</li><li><strong>Bước 4:</strong> Chuẩn hóa và phân quyền quản lý tài nguyên</li><li><strong>Bước 5:</strong> Giải quyết thách thức và hoàn thiện báo cáo.</li>",
+                pdf: "./pdfs/bai4.pdf"
+            },
+            "5": {
+                title: "Sáng tạo nội dung số",
+                objective: "Áp dụng các công cụ công nghệ để thiết kế, biên tập và sản xuất ra các sản phẩm truyền thông số chất lượng.",
+                process: "<li><strong>Bước 1:</strong> Khởi tạo kịch bản và cấu trúc nội dung: Lựa chọn chủ đề về biến đổi khí hậu tại Việt Nam, sử dụng kỹ nghệ prompt nâng cao để nhập vai chuyên gia nhằm khai thác khung kịch bản gồm 4 phần mạch lạc từ ChatGPT và Google Gemini</li><li><strong>Bước 2:</strong> Lọc dữ liệu và bản địa hóa nội dung: Vận dụng tư duy phản biện để đối chiếu khung nội dung của AI với kịch bản cập nhật từ Bộ Tài nguyên và Môi trường; tiến hành thay thế toàn bộ số liệu giả định bằng số liệu thực tế khoa học của địa phương</li><li><strong>Bước 3:</strong> Khởi tạo và tinh chỉnh tài nguyên hình ảnh (Sử dụng phối hợp Midjourney v6 để lấy cảm hứng thị giác sinh động và DALL-E 3 để định hình cấu trúc hạ tầng chính xác).</li><li><strong>Bước 4:</strong> Thiết kế, dàn trang và đồng bộ sản phẩm: Nạp kịch bản vào Canva Magic Design để AI tự động thiết lập bộ khung template và bảng màu chủ đạo (xanh lá và xanh dương). Tiếp theo, can thiệp xóa bỏ 70% chi tiết thừa, chuẩn hóa hệ thống lưới, phông chữ Arial và chèn bảng biểu so sánh phức tạp.</li><li><strong>Bước 5:</strong> Đánh giá chuyên sâu và hoàn thiện báo cáo.</li>",
+                pdf: "./pdfs/bai5.pdf"
+            },
+            "6": {
+                title: "An toàn và liêm chính học thuật",
+                objective: "Nâng cao nhận thức về bản quyền, đạo văn và cách bảo vệ thông tin cá nhân trên không gian mạng.",
+                process: "<li><strong>Bước 1:</strong> Khảo sát và đối sánh chính sách AI thực tế: Tiến hành nghiên cứu quy định 'Quản lý thích ứng' của Đại học Bách Khoa Hà Nội về các khía cạnh AI được phép và nghiêm cấm. Sau đó, đặt lên bàn cân đối sánh với Khung hướng dẫn của UNESCO (2023) cùng nguyên lý 'AI làm gia sư, không làm tác giả' của Đại học Harvard để đưa ra giải pháp phản biện cá nhân.</li><li><strong>Bước 2:</strong> Thực nghiệm tương tác AI qua prompt đa tầng: Tiến hành chạy thử nghiệm một nhiệm vụ học tập cụ thể thông qua chuỗi lệnh kỹ thuật cao. Sử dụng Prompt tầng 1 để nhập vai Giáo sư khởi tạo khung cấu trúc tổng quan tài liệu chuẩn IEEE, và Prompt tầng 2 để đào sâu các rào cản hạ tầng nông nghiệp đặc thù tại vùng ngập mặn.</li><li><strong>Bước 3:</strong> Đánh giá, bản địa hóa và minh bạch trích dẫn: Vận dụng tư duy cá nhân để tinh lọc đầu ra của AI.</li><li><strong>Bước 4:</strong> Phân tích chuyên sâu các vấn đề đạo đức: Xây dựng ma trận phân tích chi tiết nhằm làm rõ ranh giới giữa hỗ trợ hợp lý và gian lận học thuật. Phân tích sâu sắc các hệ quả nguy hiểm như vấn nạn vi phạm bản quyền, lỗi ảo tưởng dữ liệu, hiện tượng lười biếng nhận thức và đề xuất biện pháp kiểm soát chủ động.</li><li><strong>Bước 5:</strong> Đúc kết nguyên tắc và thiết kế bố cục đồ họa.</li>",
+                pdf: "./pdfs/bai6.pdf"
+            },
+            "7": {
+                title: "Hiện chưa có dự án",
+                objective: "Hiện chưa có dự án.",
+                process: "<li><strong>Hiện chưa có dự án</strong></li>",
+                pdf: "./pdfs/bai7.pdf"
+            }
+        };
+
+        // 2. Lấy ID từ URL (đường dẫn trên trình duyệt)
+        const urlParams = new URLSearchParams(window.location.search);
+        const projectId = urlParams.get('id');
+
+        // 3. Đổ dữ liệu vào HTML dựa trên ID
+        if (projectId && projectsData[projectId]) {
+            const data = projectsData[projectId];
+            
+            document.getElementById('title').textContent = data.title;
+            document.getElementById('objective').innerHTML = data.objective;
+            document.getElementById('process').innerHTML = data.process;
+            
+            // SỬA TẠI ĐÂY: Chuyển đổi link tương đối thành link tuyệt đối và nhúng qua Google Docs Viewer
+            const absolutePdfUrl = new URL(data.pdf, window.location.href).href;
+            document.getElementById('pdf-frame').src = `https://docs.google.com/viewer?url=${encodeURIComponent(absolutePdfUrl)}&embedded=true`;
+            
+        } else {
+            // Nếu người dùng nhập sai ID (ví dụ ?id=99)
+            document.getElementById('title').style.display = 'none';
+            document.getElementById('objective-section').style.display = 'none';
+            document.getElementById('process-section').style.display = 'none';
+            document.getElementById('pdf-section').style.display = 'none';
+            document.getElementById('error-msg').style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>

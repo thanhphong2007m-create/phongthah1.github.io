@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <!-- Font Google: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome cho Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================
+           1. CSS VARIABLES
+        ========================================== */
+        :root {
+            --bg-color: #0f172a;        
+            --bg-secondary: #1e293b;    
+            --primary-color: #3b82f6;   
+            --primary-hover: #2563eb;   
+            --text-main: #f8fafc;       
+            --text-muted: #94a3b8;      
+            --transition: all 0.3s ease;
+        }
+
+        /* ==========================================
+           2. RESET & BASE STYLES
+        ========================================== */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        section { padding: 100px 0; }
+        
+        .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 3rem; position: relative; }
+        .section-title::after {
+            content: ''; position: absolute; bottom: -10px; left: 50%; transform: translateX(-50%);
+            width: 60px; height: 4px; background-color: var(--primary-color); border-radius: 2px;
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* ==========================================
+           3. HEADER & NAVIGATION
+        ========================================== */
+        header {
+            position: fixed; top: 0; width: 100%;
+            background-color: rgba(15, 23, 42, 0.95); backdrop-filter: blur(10px);
+            z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { font-weight: 600; transition: var(--transition); }
+        .nav-links a:hover { color: var(--primary-color); }
+        .hamburger { display: none; cursor: pointer; font-size: 1.5rem; }
+
+        /* ==========================================
+           4. HERO SECTION
+        ========================================== */
+        .hero { height: 100vh; display: flex; align-items: center; padding-top: 80px; }
+        .hero-content { display: flex; align-items: center; justify-content: space-between; gap: 50px; }
+        .hero-text { flex: 1; }
+        .hero-text h3 { font-size: 1.2rem; color: var(--primary-color); margin-bottom: 10px; }
+        .hero-text h1 { font-size: 3.5rem; margin-bottom: 10px; line-height: 1.2; }
+        .hero-text h2 { font-size: 2rem; color: var(--text-muted); margin-bottom: 20px; height: 40px; }
+        .hero-text p { color: var(--text-muted); margin-bottom: 30px; font-size: 1.1rem; max-width: 500px; }
+        
+        .btn { padding: 12px 30px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: var(--transition); border: 2px solid transparent; display: inline-block;}
+        .btn-primary { background-color: var(--primary-color); color: white; }
+        .btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3); }
+
+        .hero-image { flex: 1; display: flex; justify-content: center; }
+        .hero-image img { width: 100%; max-width: 400px; border-radius: 20px; box-shadow: 0 20px 40px rgba(0,0,0,0.4); animation: float 6s ease-in-out infinite; }
+        @keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0px); } }
+
+        /* ==========================================
+           5. ABOUT SECTION (TRANG GIỚI THIỆU)
+        ========================================== */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+        .about-img img { width: 100%; border-radius: 12px; border: 2px solid var(--bg-secondary); }
+        .about-text h3 { color: var(--primary-color); font-size: 1.2rem; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .about-text p { color: var(--text-muted); margin-bottom: 25px; font-size: 1.05rem; }
+
+        /* ==========================================
+           6. PROJECTS SECTION (7 Dự án)
+        ========================================== */
+        .projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; }
+        .project-card { background-color: var(--bg-secondary); border-radius: 12px; overflow: hidden; transition: var(--transition); }
+        .project-card:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.4); }
+        .project-img { width: 100%; height: 200px; object-fit: cover; border-bottom: 2px solid var(--primary-color); }
+        .project-content { padding: 20px; }
+        .project-title { font-size: 1.3rem; margin-bottom: 10px; }
+        .project-desc { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 15px; }
+        
+        .project-links { display: flex; gap: 15px; margin-top: 15px; }
+        
+        .view-pdf-btn {
+            background-color: rgba(59, 130, 246, 0.1); color: var(--primary-color); 
+            border: 1px solid var(--primary-color); padding: 8px 15px; border-radius: 6px; 
+            font-size: 0.9rem; font-weight: 600; cursor: pointer; transition: var(--transition);
+        }
+        .view-pdf-btn:hover { background-color: var(--primary-color); color: #fff; }
+
+        /* ==========================================
+           7. SUMMARY SECTION (TRANG TỔNG KẾT)
+        ========================================== */
+        .summary-card { padding: 30px; }
+        .summary-card h3 { color: var(--primary-color); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; font-size: 1.2rem; }
+        .summary-card p { color: var(--text-muted); font-size: 1rem; line-height: 1.7; }
+        .summary-card ul { color: var(--text-muted); margin-left: 20px; list-style-type: disc; margin-top: 10px; }
+        .summary-card ul li { margin-bottom: 8px; }
+
+        /* ==========================================
+           8. CONTACT & FOOTER
+        ========================================== */
+        .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info { display: flex; flex-direction: column; gap: 20px; }
+        .contact-item { display: flex; align-items: center; gap: 15px; }
+        .contact-item i { width: 40px; height: 40px; background-color: rgba(59, 130, 246, 0.1); color: var(--primary-color); display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.2rem; }
+        .social-links { display: flex; gap: 15px; margin-top: 20px; }
+        .social-links a { width: 45px; height: 45px; background-color: var(--bg-secondary); display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: 1.2rem; transition: var(--transition); }
+        .social-links a:hover { background-color: var(--primary-color); transform: translateY(-3px); }
+        
+        .contact-form { display: flex; flex-direction: column; gap: 15px; }
+        .contact-form input, .contact-form textarea { width: 100%; padding: 15px; background-color: var(--bg-secondary); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: var(--text-main); outline: none; transition: var(--transition); }
+        .contact-form input:focus, .contact-form textarea:focus { border-color: var(--primary-color); }
+        .contact-form textarea { height: 150px; resize: none; }
+        
+        footer { text-align: center; padding: 30px 0; background-color: var(--bg-secondary); color: var(--text-muted); border-top: 1px solid rgba(255,255,255,0.05); }
+
+        /* ==========================================
+           9. RESPONSIVE (MEDIA QUERIES)
+        ========================================== */
+        @media screen and (max-width: 992px) {
+            .hero-text h1 { font-size: 2.8rem; }
+            .projects-grid { grid-template-columns: repeat(2, 1fr); }
+            .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+            .about-img { order: -1; }
+        }
+
+        @media screen and (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links { position: fixed; top: 70px; left: -100%; width: 100%; height: calc(100vh - 70px); background-color: var(--bg-color); flex-direction: column; align-items: center; justify-content: center; transition: 0.4s ease; }
+            .nav-links.active { left: 0; }
+            .hero-content { flex-direction: column; text-align: center; }
+            .projects-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <nav class="container">
+            <div class="logo">Nguyễn Thanh Phong</div>
+            <ul class="nav-links">
+                <li><a href="#home">Trang chủ</a></li>
+                <li><a href="#about">Giới thiệu</a></li>
+                <li><a href="#projects">Dự án</a></li>
+                <li><a href="#summary">Tổng kết</a></li>
+                <li><a href="#contact">Liên hệ</a></li>
+            </ul>
+            <div class="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container hero-content">
+            <div class="hero-text reveal">
+                <h3>Xin chào, tôi là</h3>
+                <h1>Nguyễn Thanh Phong</h1>
+                <h2><span class="typed-text"></span><span class="cursor">|</span></h2>
+                <p>Tôi là một sinh viên Trường Đại học Công nghệ với đầy ước mơ, hoài bão về tương lai tươi sáng. Mục tiêu của tôi hiện tại là cố gắng học tập phát triển bản thân.</p>
+                <div class="cta-buttons">
+                    <a href="#about" class="btn btn-primary">Khám phá ngay</a>
+                </div>
+            </div>
+            <div class="hero-image reveal">
+                <img src="https://images.unsplash.com/photo-1542831371-29b0f74f9713?q=80&w=1000&auto=format&fit=crop" alt="Coding Workspace">
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION (TRANG GIỚI THIỆU) -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title reveal">Giới Thiệu Bản Thân</h2>
+            <div class="about-grid">
+                <div class="about-img reveal">
+                    <img src="phong.jpg" alt="Chân dung">
+                </div>
+                <div class="about-text reveal">
+                    <h3><i class="fas fa-user"></i> Bản Thân & Sở Thích</h3>
+                    <ul style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; margin-left: 20px; margin-bottom: 25px; list-style-type: disc;">
+                        <li style="margin-bottom: 6px;">Họ và tên: <strong style="color: var(--text-main);">Nguyễn Thanh Phong</strong></li>
+                        <li style="margin-bottom: 6px;">Mã sinh viên: <strong style="color: var(--text-main);">25020741</strong></li>
+                        <li style="margin-bottom: 6px;">Lớp: <strong style="color: var(--text-main);">K70E-CE5</strong></li>
+                        <li style="margin-bottom: 6px;">Ngành học: <strong style="color: var(--text-main);">Kỹ thuật máy tính</strong></li>
+                        <li style="margin-bottom: 6px;">Khoa: <strong style="color: var(--text-main);">Điện tử viễn thông</strong></li>
+                        <li style="margin-bottom: 6px;">Trường: <strong style="color: var(--text-main);">Đại học Công nghệ - ĐHQGHN</strong></li>
+                        <li style="margin-bottom: 6px;">Sở thích: <strong style="color: var(--text-main);">đọc truyện tranh, học tập, thể thao.</strong></li>
+                    </ul>
+                    <h3><i class="fas fa-bullseye"></i> Mục Tiêu & Định Hướng</h3>
+                    <p>Làm chủ các công cụ AI thông qua kỹ năng viết prompt (Prompt Engineering) và ứng dụng chúng để tối ưu hóa việc nghiên cứu, tóm tắt tài liệu hay thiết kế nội dung số. Thêm vào đó, định hình cho bản thân ý thức trách nhiệm về liêm chính học thuật và đạo đức AI, biến bản thân thành một nhân sự nhạy bén, dẫn đầu xu hướng trong thị trường lao động thời đại số..</p>
+                    <h3><i class="fas fa-folder-open"></i> Mục Tiêu Của Portfolio</h3>
+                    <p>Trang Portfolio này được xây dựng với mục đích chính là <strong>thể hiện các kỹ năng số đã học</strong> trong quá trình đào tạo. Đồng thời, đây là không gian để <strong>lưu trữ các sản phẩm cá nhân, bài tập dự án</strong> một cách hệ thống, giúp tôi dễ dàng truy cập, nhìn lại sự tiến bộ của bản thân và thuận tiện chia sẻ với mọi người.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title reveal">Dự Án Của Tôi</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card reveal">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=800&auto=format&fit=crop" alt="Project 1" class="project-img">
+                    <div class="project-content">
+                        <h3 class="project-title">Máy tính và thiết bị ngoại vi</h3>
+                        <p class="project-desc">Nội dung dự án bài 1.</p>
+                        <div class="project-links">
+                            <a href="chitiet.html?id=1" class="view-pdf-btn"><i class="fas fa-arrow-right"></i> Xem Chi Tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=800&auto=format&fit=crop" alt="Project 2" class="project-img">
+                    <div class="project-content">
+                        <h3 class="project-title">Khai thác dữ liệu và thông tin</h3>
+                        <p class="project-desc">Nội dung dự án bài 2.</p>
+                        <div class="project-links">
+                            <a href="chitiet.html?id=2" class="view-pdf-btn"><i class="fas fa-arrow-right"></i> Xem Chi Tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <img src="https://images.unsplash.com/photo-1522542550221-31fd19575a2d?q=80&w=800&auto=format&fit=crop" alt="Project 3" class="project-img">
+                    <div class="project-content">
+                        <h3 class="project-title">Tổng quan về trí tuệ nhân tạo</h3>
+                        <p class="project-desc">Nội dung dự án bài 3.</p>
+                        <div class="project-links">
+                            <a href="chitiet.html?id=3" class="view-pdf-btn"><i class="fas fa-arrow-right"></i> Xem Chi Tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop" alt="Project 4" class="project-img">
+                    <div class="project-content">
+                        <h3 class="project-title">Giao tiếp trong môi trường số</h3>
+                        <p class="project-desc">Nội dung dự án bài 4.</p>
+                        <div class="project-links">
+                            <a href="chitiet.html?id=4" class="view-pdf-btn"><i class="fas fa-arrow-right"></i> Xem Chi Tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <img src="https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?q=80&w=800&auto=format&fit=crop" alt="Project 5" class="project-img">
+                    <div class="project-content">
+                        <h3 class="project-title">Sáng tạo nội dung số</h3>
+                        <p class="project-desc">Nội dung dự án bài 5.</p>
+                        <div class="project-links">
+                            <a href="chitiet.html?id=5" class="view-pdf-btn"><i class="fas fa-arrow-right"></i> Xem Chi Tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=800&auto=format&fit=crop" alt="Project 6" class="project-img">
+                    <div class="project-content">
+                        <h3 class="project-title">An toàn và liêm chính học thuật</h3>
+                        <p class="project-desc">Nội dung dự án bài 6.</p>
+                        <div class="project-links">
+                            <a href="chitiet.html?id=6" class="view-pdf-btn"><i class="fas fa-arrow-right"></i> Xem Chi Tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=800&auto=format&fit=crop" alt="Project 7" class="project-img">
+                    <div class="project-content">
+                        <h3 class="project-title">AI trong khoa học kỹ thuật</h3>
+                        <p class="project-desc">Nội dung dự án bài 7.</p>
+                        <div class="project-links">
+                            <a href="chitiet.html?id=7" class="view-pdf-btn"><i class="fas fa-arrow-right"></i> Xem Chi Tiết</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SUMMARY SECTION (TRANG TỔNG KẾT) -->
+    <section id="summary" style="background-color: var(--bg-secondary);">
+        <div class="container">
+            <h2 class="section-title reveal">Tổng Kết Quá Trình</h2>
+            <div class="projects-grid">
+                
+                <div class="project-card summary-card reveal">
+                    <h3><i class="fas fa-compass"></i> Trải Nghiệm & Cảm Nhận</h3>
+                    <p>Môn học này đối với em như một cuộc hành trình khám phá đầy mới mẻ, mở ra một thế giới học tập hoàn toàn khác biệt. Không còn ghi nhớ thụ động, em được tự tay thử nghiệm và hiểu hơn về tư duy máy móc qua câu lệnh nâng cao để biến AI thành người bạn đồng hành lý tưởng. Từ việc chật vật ôm mớ tài liệu dày đặc, giờ đây em được trải nghiệm cảm giác làm chủ cuộc chơi: chủ động định hướng, quản lý hiệu suất và tự tay thiết kế sản phẩm số. Môn học này không chỉ khai phá cho em những kỹ năng thực chiến sáng tạo mà còn cải thiện tư duy của bạn thân trở nên sắc bén hơn, sẵn sàng cho những trải nghiệm trong tương lai.</p>
+                </div>
+
+                <div class="project-card summary-card reveal">
+                    <h3><i class="fas fa-lightbulb"></i> Kiến Thức & Kỹ Năng</h3>
+                    <p>Thông qua dự án này, tôi đã nắm vững và áp dụng thành thạo nhiều kỹ năng quan trọng:</p>
+                    <ul>
+                        <li>Thành thạo các kỹ thuật viết câu lệnh nâng cao để điều khiển AI xuất kết quả chính xác theo ý muốn</li>
+                        <li>Có khả năng kiểm chứng, sàng lọc thông tin nhằm phát hiện và loại bỏ các lỗi "ảo tưởng" dữ liệu của máy móc.</li>
+                        <li>Làm chủ công cụ AI để tóm tắt tài liệu, gợi ý ý tưởng và thiết kế sản phẩm trực quan giúp tối ưu hóa hiệu suất làm việc.</li>
+                        <li>Biết cách kiểm soát bản quyền sản phẩm do AI tạo ra và chủ động trích dẫn nguồn dòng lệnh để đảm bảo liêm chính học thuật.</li>
+                    </ul>
+                </div>
+
+                <div class="project-card summary-card reveal">
+                    <h3><i class="fas fa-award"></i> Tâm Đắc & Thách Thức</h3>
+                    <p><strong>Điểm tâm đắc:</strong> Trang bị thêm cho bản thân những kiến thức mới về công nghệ số và trí tuệ nhân tạo, mở khóa lối tư duy mới về AI, nâng cao kỹ năng về giao tiếp trong môi trường số hóa, nắm rõ và chú ý thực hiện yêu cầu về an toàn và liêm chính trong học thuật.</p>
+                    <p style="margin-top: 10px;"><strong>Thách thức:</strong> Gặp khó khăn trong việc tiếp thu những kiến thức mới dày đặc, việc kiểm soát bản quyền hình ảnh và đảm bảo được tính liêm chính, an toàn còn cần phải chú ý.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title reveal">Liên Hệ Với Tôi</h2>
+            <div class="contact-grid">
+                <div class="contact-info reveal">
+                    <p style="color: var(--text-muted); margin-bottom: 20px;">Bạn có thể liên hệ với tôi qua các kênh dưới đây.</p>
+                    <div class="contact-item"><i class="fas fa-envelope"></i><span>25020741@vnu.edu.vn</span></div>
+                    <div class="contact-item"><i class="fas fa-phone-alt"></i><span>+84 333 964 356</span></div>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    </div>
+                </div>
+                <form class="contact-form reveal">
+                    <input type="text" placeholder="Tên của bạn" required>
+                    <input type="email" placeholder="Email của bạn" required>
+                    <textarea placeholder="Nội dung tin nhắn..." required></textarea>
+                    <button type="submit" class="btn btn-primary" style="border:none;">Gửi Tin Nhắn</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Nguyễn Thanh Phong. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Logic cho Mobile Hamburger Menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        const links = document.querySelectorAll('.nav-links li a');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            hamburger.innerHTML = navLinks.classList.contains('active') ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // 2. Hiệu ứng gõ chữ
+        const textArray = ["Kỹ thuật máy tính.", "Điện tử viễn thông.", "Sinh viên UET."];
+        const typingDelay = 100, erasingDelay = 50, newTextDelay = 2000;
+        let textArrayIndex = 0, charIndex = 0;
+        const typedTextSpan = document.querySelector(".typed-text");
+        const cursorSpan = document.querySelector(".cursor");
+
+        function type() {
+            if (charIndex < textArray[textArrayIndex].length) {
+                if(!cursorSpan.classList.contains("typing")) cursorSpan.classList.add("typing");
+                typedTextSpan.textContent += textArray[textArrayIndex].charAt(charIndex);
+                charIndex++;
+                setTimeout(type, typingDelay);
+            } else {
+                cursorSpan.classList.remove("typing");
+                setTimeout(erase, newTextDelay);
+            }
+        }
+
+        function erase() {
+            if (charIndex > 0) {
+                if(!cursorSpan.classList.contains("typing")) cursorSpan.classList.add("typing");
+                typedTextSpan.textContent = textArray[textArrayIndex].substring(0, charIndex-1);
+                charIndex--;
+                setTimeout(erase, erasingDelay);
+            } else {
+                cursorSpan.classList.remove("typing");
+                textArrayIndex++;
+                if(textArrayIndex >= textArray.length) textArrayIndex = 0;
+                setTimeout(type, typingDelay + 1100);
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            if(textArray.length) setTimeout(type, newTextDelay + 250);
+        });
+
+        const style = document.createElement('style');
+        style.innerHTML = `.cursor { display: inline-block; width: 3px; background-color: var(--primary-color); margin-left: 5px; animation: blink 1s infinite; } .cursor.typing { animation: none; } @keyframes blink { 0% { background-color: transparent; } 50% { background-color: var(--primary-color); } 100% { background-color: transparent; } }`;
+        document.head.appendChild(style);
+
+        // 3. Hiệu ứng Scroll Reveal
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        reveals.forEach(reveal => { revealOnScroll.observe(reveal); });
+
+    </script>
+</body>
+</html>
